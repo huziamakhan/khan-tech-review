@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://huziamakhan.github.io/khan-tech-review/sitemap.xml

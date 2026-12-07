@@ -11,6 +11,7 @@
 <meta property="og:locale" content="en_PK">
 <link rel="canonical" href="https://huziamakhan.github.io/khan-tech-review/">
 <meta name="theme-color" content="#090d16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2322d3ee%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 font-family=%27Arial%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27%2306111b%27%3EK%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khan Tech Review">
 <meta property="og:title" content="Khan Tech Review | Technology News, Smartphone Reviews & AI Guides">
@@ -35,9 +36,16 @@
   "name": "Khan Tech Review",
   "url": "https://huziamakhan.github.io/khan-tech-review/",
   "description": "Smartphone reviews, technology explainers, AI tools and practical how-to guides.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://huziamakhan.github.io/khan-tech-review/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
   "publisher": {
     "@type": "Organization",
-    "name": "Khan Tech Review"
+    "name": "Khan Tech Review",
+    "url": "https://huziamakhan.github.io/khan-tech-review/",
+    "email": "huziamakhan56@gmail.com"
   }
 }
 </script>
@@ -123,6 +131,26 @@ footer{border-top:1px solid var(--line);background:#050914;padding:38px 0 18px}
 .footer p,.footer a{font-size:11px;color:var(--muted)}
 .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .copyright{border-top:1px solid #ffffff12;margin-top:28px;padding-top:16px;text-align:center;color:#8291a6;font-size:10px}
+.trend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.trend li{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}
+.trend li:hover{border-color:#22d3ee88}
+.trend .num{font-size:22px;font-weight:800;color:var(--cyan)}
+.trend a{font-size:12px;font-weight:600;line-height:1.4}
+.trend a::after{content:"";position:absolute;inset:0}
+.trend small{font-size:10px;color:#7f91a8}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px;text-align:left;color:var(--text);width:100%}
+.cat-card:hover{border-color:var(--cyan)}
+.cat-card i{color:var(--cyan);font-size:20px}
+.cat-card strong{display:block;margin-top:10px;font-size:14px}
+.cat-card span{font-size:11px;color:var(--muted)}
+.news{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.news input{flex:1 1 230px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:#fff;padding:12px 14px}
+.news button{border:0;background:var(--cyan);color:#06111b;font-weight:800;border-radius:10px;padding:12px 18px}
+.news-msg{font-size:11px;color:var(--cyan);margin-top:8px;min-height:16px}
+.to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--cyan);display:none;place-items:center;z-index:60}
+.to-top.show{display:grid}
+@media(max-width:850px){.trend{grid-template-columns:repeat(2,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(max-width:850px){.links{gap:12px}.hero{grid-template-columns:1fr .8fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.wrap{width:min(100% - 28px,560px)}.nav{min-height:64px}.links{display:none}.menu-btn{display:inline-block}.mobile-nav.open{display:block}.hero{grid-template-columns:1fr}.hero-main{min-height:330px}.hero-side{min-height:245px}.section-head{display:block;margin-top:36px}.search{margin-top:16px}.grid{grid-template-columns:1fr}.article-card img{height:205px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.footer-grid>div:first-child{grid-column:1/-1}.crawl-links{grid-template-columns:1fr}}
@@ -203,6 +231,16 @@ gtag('config','G-VZWM6LX800');
     </aside>
   </section>
 
+  <section aria-labelledby="trendTitle">
+    <div class="section-head"><div><h2 id="trendTitle">Trending Now</h2><p>Most useful guides this week</p></div></div>
+    <ol class="trend" id="trendList"></ol>
+  </section>
+
+  <section aria-labelledby="catTitle">
+    <div class="section-head"><div><h2 id="catTitle">Browse by Category</h2><p>Find what you need faster</p></div></div>
+    <div class="cats" id="catList"></div>
+  </section>
+
   <section id="articles" aria-labelledby="sectionTitle">
     <div class="section-head">
       <div>
@@ -245,6 +283,8 @@ gtag('config','G-VZWM6LX800');
     <h2 id="exploreTitle">Technology Guides and Reviews</h2>
     <p>Browse our smartphone reviews, AI guides and practical technology tutorials. These direct links provide access to our published articles.</p>
     <ul class="crawl-links">
+      <li><a href="google-ai-studio-tutorial-beginners-2026.html">Google AI Studio Tutorial for Beginners (2026): How to Use Gemini AI</a></li>
+      <li><a href="whatsapp-view-once-text-messages-iphone-2026.html">WhatsApp View Once Text Messages on iPhone: New iOS Beta Feature (2026)</a></li>
       <li><a href="android-registered-app-stores-pakistan-2026.html">Android Registered App Stores in Pakistan (2026): Google's New Feature Explained</a></li>
       <li><a href="ai-powered-cyber-attacks-pakistan-protection-2026.html">AI-Powered Cyber Attacks in Pakistan: How to Protect Your Banking Apps, WhatsApp & Personal Data (2026)</a></li>
       <li><a href="google-synthid-detector-guide-2026.html">Google SynthID Detector 2026: How to Detect AI-Generated Images, Videos and Audio</a></li>
@@ -290,6 +330,17 @@ gtag('config','G-VZWM6LX800');
     <a class="text-link" href="about.html">More About Us →</a>
   </section>
 
+  <section class="panel" aria-labelledby="newsTitle">
+    <span class="eyebrow">Stay updated</span>
+    <h2 id="newsTitle">Get New Reviews and Guides by Email</h2>
+    <p>Enter your email and send a subscribe request. We will add you to our update list.</p>
+    <form class="news" id="newsForm">
+      <input type="email" id="newsEmail" placeholder="you@example.com" aria-label="Email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="news-msg" id="newsMsg" role="status"></div>
+  </section>
+
   <section class="cta" aria-labelledby="contactTitle">
     <h2 id="contactTitle">Have a question or suggestion?</h2>
     <p>We would love to hear from you.</p>
@@ -316,6 +367,7 @@ gtag('config','G-VZWM6LX800');
         <li><a href="terms.html">Terms of Service</a></li>
         <li><a href="disclaimer.html">Disclaimer</a></li>
         <li><a href="editorial-policy.html">Editorial Policy</a></li>
+        <li><a href="sitemap.xml">Sitemap</a></li>
       </ul>
     </div>
     <div>
@@ -338,6 +390,8 @@ gtag('config','G-VZWM6LX800');
   </div>
   <div class="wrap copyright">© 2026 Khan Tech Review. All rights reserved.</div>
 </footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
 <script>
 "use strict";
@@ -871,6 +925,37 @@ function updateProgress(){
 }
 
 window.addEventListener("scroll",updateProgress,{passive:true});
+
+const icons={"Tech News":"fa-newspaper","Mobile Reviews":"fa-mobile-screen","AI & Gadgets":"fa-robot","How-To Guides":"fa-screwdriver-wrench"};
+const trendList=document.getElementById("trendList"),catList=document.getElementById("catList");
+articles.slice(0,5).forEach((a,i)=>{
+  const li=document.createElement("li");
+  const n=document.createElement("span");n.className="num";n.textContent="0"+(i+1);
+  const l=document.createElement("a");l.href=a.url;l.textContent=a.title;
+  const sm=document.createElement("small");sm.textContent=a.category;
+  li.append(n,l,sm);trendList.append(li);
+});
+Object.keys(icons).forEach(c=>{
+  const count=articles.filter(a=>a.category===c).length;
+  const b=document.createElement("button");b.type="button";b.className="cat-card";
+  b.innerHTML='<i class="fa-solid '+icons[c]+'" aria-hidden="true"></i>';
+  const st=document.createElement("strong");st.textContent=c;
+  const sp=document.createElement("span");sp.textContent=count+" articles";
+  b.append(st,sp);
+  b.addEventListener("click",()=>{setCategory(c);document.getElementById("articles").scrollIntoView({behavior:"smooth"});});
+  catList.append(b);
+});
+document.getElementById("newsForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const m=document.getElementById("newsEmail").value.trim();
+  if(!m)return;
+  location.href="mailto:huziamakhan56@gmail.com?subject="+encodeURIComponent("Subscribe to Khan Tech Review")+"&body="+encodeURIComponent("Please add this email to your update list: "+m);
+  document.getElementById("newsMsg").textContent="Your email app is opening. Send the message to complete subscription.";
+});
+const toTop=document.getElementById("toTop");
+toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+window.addEventListener("scroll",()=>toTop.classList.toggle("show",window.scrollY>600),{passive:true});
+try{const q=new URLSearchParams(location.search).get("q");if(q){search.value=q;}}catch(e){}
 render();
 updateProgress();
 </script>

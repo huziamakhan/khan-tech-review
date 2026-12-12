@@ -337,11 +337,7 @@ gtag('config','G-VZWM6LX800');
     <noscript>
       <p class="panel">JavaScript is disabled. The featured article links above and the full article directory below remain available.</p>
     </noscript>
-    <div class="empty" id="emptyState" role="status">
-      <i class="fa-solid fa-magnifying-glass fa-2x" aria-hidden="true"></i>
-      <p>No articles found in this category.</p>
-      <button id="showAll" type="button">Show all articles</button>
-    </div>
+    <div class="empty" id="emptyState" role="status" aria-live="polite" hidden></div>
   </section>
 
   <section class="panel" aria-labelledby="exploreTitle">
@@ -534,7 +530,22 @@ function render(){
   );
 
   grid.replaceChildren();
-  empty.style.display=list.length?"none":"block";
+  empty.replaceChildren();
+  empty.hidden = list.length > 0;
+  empty.style.display = list.length ? "none" : "block";
+
+  if(!list.length){
+    const message=document.createElement("p");
+    message.textContent="No matching articles. Try another category or clear your search.";
+    const showAll=document.createElement("button");
+    showAll.type="button";
+    showAll.textContent="Show all articles";
+    showAll.addEventListener("click",()=>{
+      search.value="";
+      setCategory("All");
+    });
+    empty.append(message,showAll);
+  }
 
   list.forEach(a=>{
     const card=document.createElement("article");
@@ -628,11 +639,6 @@ search.addEventListener("input",()=>{
   savedOnly=false;
   document.getElementById("sectionTitle").textContent=category==="All"?"Latest Tech Stories":category;
   render();
-});
-
-document.getElementById("showAll").addEventListener("click",()=>{
-  search.value="";
-  setCategory("All");
 });
 
 document.getElementById("savedButton").addEventListener("click",()=>{

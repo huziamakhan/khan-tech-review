@@ -398,10 +398,10 @@ gtag('config','G-VZWM6LX800');
   <section class="panel" aria-labelledby="newsTitle">
     <span class="eyebrow">Stay updated</span>
     <h2 id="newsTitle">Get New Reviews and Guides by Email</h2>
-    <p>Enter your email and send a subscribe request. We will add you to our update list.</p>
+    <p>Enter your email to prepare an email request. Your email app will open; you must send the message manually. This is not an automatic newsletter signup.</p>
     <form class="news" id="newsForm">
       <input type="email" id="newsEmail" placeholder="you@example.com" aria-label="Email address" required>
-      <button type="submit">Subscribe</button>
+      <button type="submit">Request Email Updates</button>
     </form>
     <div class="news-msg" id="newsMsg" role="status"></div>
   </section>
@@ -690,7 +690,7 @@ document.getElementById("newsForm").addEventListener("submit",e=>{
   const m=document.getElementById("newsEmail").value.trim();
   if(!m)return;
   location.href="mailto:huziamakhan56@gmail.com?subject="+encodeURIComponent("Subscribe to Khan Tech Review")+"&body="+encodeURIComponent("Please add this email to your update list: "+m);
-  document.getElementById("newsMsg").textContent="Your email app is opening. Send the message to complete subscription.";
+  document.getElementById("newsMsg").textContent="Your email app is opening. Send the email request manually; you are not subscribed until we confirm it.";
 });
 const toTop=document.getElementById("toTop");
 toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));

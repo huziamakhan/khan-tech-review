@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">AI agents workflow illustration</title>
+<desc id="desc">A central AI agent coordinates research, documents and task automation with a human review checkpoint.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090d16"/><stop offset="1" stop-color="#17243a"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="675" rx="32" fill="url(#bg)"/>
+<circle cx="600" cy="330" r="190" fill="#22d3ee" opacity=".12" filter="url(#glow)"/>
+<g stroke="#22d3ee" stroke-width="5" fill="none" opacity=".8"><path d="M600 330 L300 190 M600 330 L900 190 M600 330 L300 485 M600 330 L900 485 M600 430 L600 535"/></g>
+<g fill="#111827" stroke="#334155" stroke-width="3">
+<rect x="105" y="115" width="300" height="150" rx="24"/><rect x="795" y="115" width="300" height="150" rx="24"/>
+<rect x="105" y="410" width="300" height="150" rx="24"/><rect x="795" y="410" width="300" height="150" rx="24"/>
+<rect x="455" y="500" width="290" height="115" rx="24"/>
+</g>
+<rect x="455" y="215" width="290" height="230" rx="34" fill="#0b1828" stroke="url(#cyan)" stroke-width="5"/>
+<circle cx="600" cy="285" r="42" fill="url(#cyan)"/>
+<path d="M582 285h36M600 267v36" stroke="#06202a" stroke-width="8" stroke-linecap="round"/>
+<text x="600" y="365" fill="#f8fafc" font-family="Arial,sans-serif" font-size="31" font-weight="700" text-anchor="middle">AI AGENT</text>
+<text x="600" y="402" fill="#9aa9bd" font-family="Arial,sans-serif" font-size="19" text-anchor="middle">Plan · Use tools · Report</text>
+<g fill="#22d3ee" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">
+<text x="255" y="175">RESEARCH</text><text x="945" y="175">DOCUMENTS</text><text x="255" y="470">DATA TASKS</text><text x="945" y="470">WORKFLOWS</text><text x="600" y="545">HUMAN REVIEW</text>
+</g>
+<g fill="#cbd5e1" font-family="Arial,sans-serif" font-size="17" text-anchor="middle">
+<text x="255" y="215">Find and verify sources</text><text x="945" y="215">Summarize and draft</text><text x="255" y="510">Organize information</text><text x="945" y="510">Automate safe steps</text><text x="600" y="585">Approve important actions</text>
+</g>
+<text x="600" y="75" fill="#f8fafc" font-family="Arial,sans-serif" font-size="34" font-weight="700" text-anchor="middle">AUTONOMOUS AI WORKFLOWS</text>
+</svg>

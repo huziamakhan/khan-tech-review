@@ -106,6 +106,7 @@ header{position:sticky;top:0;z-index:50;background:#090d16ed;backdrop-filter:blu
 .links a:hover,.footer a:hover{color:var(--cyan)}
 .nav-actions{display:flex;align-items:center;gap:10px}
 .saved-btn,.menu-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 12px}
+.saved-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;line-height:1.2}.nav-actions{flex:0 0 auto}.brand{min-width:0}
 .count{background:var(--cyan);color:#07111b;border-radius:20px;padding:1px 7px;font-size:11px;font-weight:800}
 .menu-btn{display:none}
 .mobile-nav{display:none;padding:8px 0 18px}
@@ -190,6 +191,7 @@ footer{border-top:1px solid var(--line);background:#050914;padding:38px 0 18px}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(max-width:850px){.links{gap:12px}.hero{grid-template-columns:1fr .8fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.wrap{width:min(100% - 28px,560px)}.nav{min-height:64px}.links{display:none}.menu-btn{display:inline-block}.mobile-nav.open{display:block}.hero{grid-template-columns:1fr}.hero-main{min-height:330px}.hero-side{min-height:245px}.section-head{display:block;margin-top:36px}.search{margin-top:16px}.grid{grid-template-columns:1fr}.article-card img{height:205px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.footer-grid>div:first-child{grid-column:1/-1}.crawl-links{grid-template-columns:1fr}}
+@media(max-width:480px){.nav{gap:10px}.brand{gap:9px}.brand small{font-size:8px;letter-spacing:.08em}.nav-actions{gap:8px}.saved-label{display:none}.saved-btn,.menu-btn{padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 
@@ -229,7 +231,7 @@ gtag('config','G-VZWM6LX800');
     </nav>
     <div class="nav-actions">
       <button class="saved-btn" id="savedButton" type="button" aria-label="Show saved articles">
-        <i class="fa-solid fa-bookmark" aria-hidden="true"></i> Saved
+        <i class="fa-solid fa-bookmark" aria-hidden="true"></i> <span class="saved-label">Saved</span>
         <span class="count" id="savedCount">0</span>
       </button>
       <button class="menu-btn" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
